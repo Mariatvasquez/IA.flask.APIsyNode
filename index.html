@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Indigo (Accent Color: #4F46E5) -->
+<!-- Application Structure Plan: Diseño de informe académico con barra de navegación lateral fija y contenido principal (SPA). El contenido ha sido actualizado a un formato de secciones y subsecciones H2/H3 para reflejar la estructura de un documento técnico. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitecturas de Comunicación para Sistemas IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de colores personalizada basada en #4F46E5 (Indigo) */
+            --color-accent: #1081ad;
+            --color-accent-hover: #086b92;
+            --color-accent-light: #EEF2FF;
+            --color-accent-border: #C7D2FE;
+            --color-text-dark: #1F2937;
+            --color-text-medium: #4B5563;
+            --color-bg-light: #F9FAFB;
+            --color-bg-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos de acento */
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+        .border-accent { border-color: var(--color-accent); }
+
+        /* Estilos de la barra lateral */
+        .sidebar-link {
+            display: block;
+            padding: 0.65rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-medium);
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-link:hover {
+            background-color: var(--color-accent-light);
+            color: var(--color-accent);
+        }
+        .sidebar-link.active {
+            background-color: var(--color-accent);
+            color: var(--color-bg-white);
+            font-weight: 600;
+        }
+
+        /* Estilo para los títulos de sección anclados */
+        .section-anchor {
+            padding-top: 4rem;
+            margin-top: -4rem;
+        }
+
+        /* Estilos para H3 (Subsecciones) */
+        main h3 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 600; /* font-semibold */
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-dark);
+            border-left: 4px solid var(--color-accent);
+            padding-left: 0.75rem;
+        }
+        main p {
+            margin-bottom: 1rem;
+            line-height: 1.75;
+            color: #4B5563;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-2xl rounded-xl p-6 sm:p-10">
+        
+        <!-- TÍTULO DE LA MATERIA Y DEL INFORME -->
+        <header class="text-center mb-8 pb-8 border-b border-gray-200">
+            <h2 class="text-xl font-medium text-gray-500 tracking-wider uppercase">Arquitecturas de Sistemas Inteligentes</h2>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-accent mt-2">ARQUITECTURAS DE COMUNICACIÓN PARA SISTEMAS IA</h1>
+            <p class="text-xl font-medium text-gray-700 mt-2">Integración Flask, APIs y Puentes Node.js-Python</p>
+        </header>
+
+        <!-- BLOQUE DE INFORMACIÓN DEL ESTUDIANTE (Superior Izquierda - Estático) -->
+        <div class="mb-6 p-3 bg-white border-b-4 border-r-4 border-gray-400 rounded-lg shadow-xl text-xs sm:text-sm inline-block">
+            <p class="font-bold text-accent">Datos del Estudiante:</p>
+            <p>Cédula de Identidad: 30741772</p>
+            <p>Nombre del Estudiante:María Teresa Vásquez</p>
+        </div>
+
+        <!-- ESTRUCTURA PRINCIPAL: ÍNDICE Y CONTENIDO -->
+        <div class="lg:flex lg:space-x-10">
+            
+            <!-- ÍNDICE INTERACTIVO (Barra lateral) -->
+            <aside class="lg:w-1/4 mb-8 lg:mb-0 lg:sticky lg:top-10 h-fit">
+                <nav>
+                    <h3 class="text-lg font-bold text-accent mb-3 border-b border-gray-200 pb-2">Secciones del Informe</h3>
+                    <ul id="sidebar-nav" class="space-y-1">
+                        <li><a href="#seccion1" class="sidebar-link active">I. Introducción Conceptual</a></li>
+                        <li><a href="#seccion2" class="sidebar-link">II. Flask como Backbone</a></li>
+                        <li><a href="#seccion3" class="sidebar-link">III. Diseño de APIs Eficientes</a></li>
+                        <li><a href="#seccion4" class="sidebar-link">IV. Integración Node.js - Python</a></li>
+                        <li><a href="#seccion5" class="sidebar-link">V. Patrones Arquitectónicos</a></li>
+                        <li><a href="#seccion6" class="sidebar-link">VI. Implementación Práctica</a></li>
+                        <li><a href="#seccion7" class="sidebar-link">VII. Consideraciones de Performance</a></li>
+                        <li><a href="#seccion8" class="sidebar-link">VIII. Conclusiones</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- CONTENIDO DEL INFORME -->
+            <main class="lg:w-3/4 space-y-16 text-lg">
+
+                <!-- SECCIÓN 1: INTRODUCCIÓN CONCEPTUAL -->
+                <section id="seccion1" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 1: INTRODUCCIÓN CONCEPTUAL</h2>
+                    
+                    <h3>1.1. El Desafío de la Comunicación en Ecosistemas IA</h3>
+                    <p>Los sistemas de Inteligencia Artificial modernos rara vez son monolíticos. Más bien, se componen de múltiples componentes especializados (modelos de *Machine Learning*, sistemas de procesamiento de datos, interfaces de usuario), a menudo escritos en diferentes lenguajes. El principal desafío es lograr una <strong>comunicación fluida, confiable y de baja latencia</strong> entre estos componentes dispares. Una mala arquitectura de comunicación puede anular las ganancias de rendimiento de un modelo de IA avanzado.</p>
+
+                    <h3>1.2. Por qué la Integración Multi-tecnología es Crucial en IA Moderna</h3>
+                    <p>La integración multi-tecnología, como la combinación de <strong>Python</strong> para el *backend* de IA y <strong>Node.js</strong> para el *frontend* o la lógica de negocio, es crucial. Python domina en el entrenamiento y ejecución de modelos debido a su ecosistema de librerías (TensorFlow, PyTorch, Scikit-learn). Sin embargo, lenguajes como Node.js ofrecen un rendimiento superior en <strong>operaciones I/O intensivas</strong> y en el manejo de conexiones simultáneas. Integrar ambos optimiza el rendimiento general del sistema: <strong>potencia de cálculo de Python</strong> con la <strong>eficiencia de red de Node.js</strong>.</p>
+
+                    <h3>1.3. Objetivos de una Arquitectura de Comunicación Ideal</h3>
+                    <p>Una arquitectura ideal debe cumplir con tres objetivos principales: <strong>Escalabilidad</strong> (la capacidad de manejar más tráfico o modelos sin degradación), <strong>Confiabilidad</strong> (garantizar que los datos se entreguen correctamente y gestionar fallos de manera elegante) y <strong>Baja Latencia</strong> (minimizar el tiempo que tarda la solicitud de predicción en ir y volver, un factor crítico en aplicaciones en tiempo real).</p>
+                </section>
+
+                <!-- SECCIÓN 2: FLASK COMO BACKBONE PARA SERVICIOS IA -->
+                <section id="seccion2" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 2: FLASK COMO BACKBONE PARA SERVICIOS IA</h2>
+
+                    <h3>2.1. Flask: El Microframework que Potencia Servicios de IA</h3>
+                    <p><strong>Flask</strong> es un microframework web de Python. Es conocido por su minimalismo y modularidad, lo que lo convierte en una opción excelente para "envolver" un modelo de IA preentrenado. Flask permite exponer las capacidades de predicción del modelo como un <strong>endpoint HTTP</strong> simple, transformando un script de Python en un servicio web accesible a cualquier otra tecnología.</p>
+
+                    <h3>2.2. Ventajas de Flask para Despliegue Rápido de Modelos</h3>
+                    <p>La principal ventaja de Flask es su <strong>ligereza y su curva de aprendizaje suave</strong>. Permite a los científicos de datos y a los ingenieros de ML implementar rápidamente un prototipo funcional (o MVP) para pruebas y validación. Su diseño minimalista significa que hay menos sobrecarga y dependencias, lo que facilita el proceso de <strong>contenedores y despliegue</strong> (Dockerización).</p>
+
+                    <h3>2.3. Arquitectura Básica de una Aplicación Flask para IA</h3>
+                    <p>Una aplicación Flask para IA generalmente sigue este patrón:
+                    <ol class="list-decimal list-inside ml-4 text-gray-700">
+                        <li><strong>Carga del Modelo:</strong> El modelo de IA se carga en la memoria del servidor Flask al iniciar la aplicación (para evitar recargas costosas).</li>
+                        <li><strong>Ruta de la API:</strong> Se define una ruta (ej., `/api/predict`) que acepta solicitudes POST.</li>
+                        <li><strong>Procesamiento:</strong> La función de la ruta extrae los datos de entrada de la solicitud JSON.</li>
+                        <li><strong>Inferencia:</strong> Los datos se pasan al modelo cargado para generar una <strong>predicción</strong>.</li>
+                        <li><strong>Respuesta:</strong> La predicción se serializa de nuevo a JSON y se devuelve al cliente.</li>
+                    </ol>
+                    Este enfoque garantiza que el modelo esté siempre listo para el servicio.</p>
+                </section>
+
+                <!-- SECCIÓN 3: DISEÑO DE APIS EFICIENTES PARA IA -->
+                <section id="seccion3" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 3: DISEÑO DE APIS EFICIENTES PARA IA</h2>
+
+                    <h3>3.1. Principios de Diseño de APIs para Sistemas Inteligentes</h3>
+                    <p>Las APIs de IA deben diseñarse para la <strong>velocidad</strong> y la <strong>transferencia de datos mínima</strong>. Principios clave incluyen: <strong>RESTfulness</strong> (uso de métodos HTTP estándar), <strong>Versionado</strong> (permitiendo la actualización de modelos sin romper clientes antiguos) y una <strong>documentación clara</strong> de los formatos de entrada y salida (JSON schema). La simplicidad en los *endpoints* es vital; cada *endpoint* debe idealmente exponer una sola función de inferencia.</p>
+
+                    <h3>3.2. Flask-API: Exponiendo Modelos de IA como Servicios Web</h3>
+                    <p>Aunque Flask puede exponer APIs directamente, el uso de extensiones como <strong>Flask-RESTful</strong> simplifica la creación de APIs REST robustas. Estas herramientas obligan al desarrollador a seguir patrones consistentes, facilitan la serialización/deserialización (manejo de JSON) y proporcionan herramientas de <strong>manejo de errores</strong> uniformes, algo esencial cuando se trata de entradas de datos impredecibles en el mundo de la IA.</p>
+
+                    <h3>3.3. Patrones de Request-Response para Cargas de Trabajo en IA</h3>
+                    <p>Existen dos patrones principales:
+                    <ol class="list-decimal list-inside ml-4 text-gray-700">
+                        <li><strong>Síncrono (Tiempo Real):</strong> La mayoría de las predicciones (ej. clasificación de imágenes, recomendación rápida) utilizan este patrón. El cliente espera una respuesta inmediata.</li>
+                        <li><strong>Asíncrono (Largo Plazo):</strong> Para tareas que tardan más de unos segundos (ej. entrenamiento de modelos, procesamiento de videos largos), es mejor un patrón asíncrono. El servidor recibe la solicitud, devuelve un <strong>ID de trabajo (Job ID)</strong> y el cliente puede consultar el estado más tarde. Esto evita que la conexión del cliente expire y libera recursos del servidor.</li>
+                    </ol></p>
+                </section>
+
+                <!-- SECCIÓN 4: INTEGRACIÓN NODE.JS - PYTHON: PUENTES TECNOLÓGICOS -->
+                <section id="seccion4" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 4: INTEGRACIÓN NODE.JS - PYTHON: PUENTES TECNOLÓGICOS</h2>
+
+                    <h3>4.1. Por qué Integrar Node.js con Python en Ecosistemas IA</h3>
+                    <p>Node.js es popular en el ecosistema de desarrollo web por su <strong>modelo de E/S no bloqueante</strong>, ideal para aplicaciones en tiempo real como *chats*, paneles de control dinámicos y servidores de API Gateway. Al integrarse con Python (que maneja la inferencia de IA), se obtiene lo mejor de ambos mundos: <strong>Node.js gestiona la concurrencia</strong>, mientras que <strong>Python realiza el cómputo pesado</strong>. </p>
+
+                    <h3>4.2. Estrategias de Comunicación entre Ecosistemas Diferentes</h3>
+                    <p>Las estrategias para la comunicación inter-lenguaje incluyen:
+                    <ul class="list-disc list-inside ml-4 text-gray-700">
+                        <li><strong>APIs REST/HTTP (Método más Común):</strong> Node.js llama a un *endpoint* Flask a través de una solicitud HTTP.</li>
+                        <li><strong>Mensajería (Asíncrona):</strong> Usar colas de mensajes (como RabbitMQ o Kafka). Node.js envía un mensaje a la cola, Flask lo consume y procesa, y la respuesta se devuelve a través de otra cola o un *callback* (útil para el patrón asíncrono).</li>
+                        <li><strong>Llamada de Proceso Interno (Menos Escalable):</strong> Node.js llama a un script de Python directamente a través de *child processes*, aunque esto se evita en arquitecturas de microservicios.</li>
+                    </ul></p>
+
+                    <h3>4.3. APIs REST como Lenguaje Común entre Tecnologías</h3>
+                    <p>Las APIs REST se han consolidado como el "lenguaje común" debido a su simplicidad, estandarización y compatibilidad universal. Una solicitud JSON de Node.js a un *endpoint* Flask es un proceso sencillo que permite que cada microservicio <strong>opere de manera independiente</strong>, desacoplando completamente las bases de código y facilitando el mantenimiento.</p>
+                </section>
+
+                <!-- SECCIÓN 5: PATRONES ARQUITECTÓNICOS PARA COMUNICACIÓN IDEAL -->
+                <section id="seccion5" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 5: PATRONES ARQUITECTÓNICOS PARA COMUNICACIÓN IDEAL</h2>
+
+                    <h3>5.1. Microservicios para IA: Dividir para Conquistar</h3>
+                    <p>El patrón de <strong>Microservicios</strong> aboga por dividir la aplicación en servicios más pequeños y autónomos. En el contexto de la IA, esto significa que el servicio de inferencia de un modelo (Flask) es un microservicio, mientras que el servicio de autenticación (Node.js) es otro. Esta división promueve la <strong>independencia del despliegue</strong>, la <strong>tolerancia a fallos</strong> y la capacidad de elegir el mejor lenguaje para cada tarea específica.</p>
+
+                    <h3>5.2. El Patrón API Gateway en Sistemas Inteligentes</h3>
+                    <p>Un <strong>API Gateway</strong> actúa como el único punto de entrada para todas las solicitudes de cliente. En una arquitectura IA, esto es vital. El *Gateway* puede manejar la <strong>autenticación, limitación de tasa y enrutamiento</strong> de solicitudes al microservicio de IA de Flask apropiado o al microservicio de lógica de negocio de Node.js. Esto centraliza la seguridad y simplifica la experiencia del cliente.</p>
+
+                    <h3>5.3. Comunicación Síncrona vs Asíncrona en Pipelines de IA</h3>
+                    <p>La elección entre comunicación síncrona y asíncrona es fundamental:
+                    <ul class="list-disc list-inside ml-4 text-gray-700">
+                        <li><strong>Síncrona (HTTP):</strong> Mejor para tareas de respuesta inmediata y para comunicaciones de servicio a servicio donde el resultado es necesario para continuar.</li>
+                        <li><strong>Asíncrona (Colas de Mensajes):</strong> Ideal para el procesamiento de fondo, el desacoplamiento de servicios y para tareas de larga duración. Por ejemplo, el servicio Node.js encola un video, y el servicio Flask de procesamiento de video lo consume y lo procesa cuando está disponible.</li>
+                    </ul></p>
+                </section>
+
+                <!-- SECCIÓN 6: IMPLEMENTACIÓN PRÁCTICA -->
+                <section id="seccion6" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 6: IMPLEMENTACIÓN PRÁCTICA</h2>
+
+                    <h3>6.1. Caso de Estudio: Servicio Flask con Modelo IA + Cliente Node.js</h3>
+                    <p>Imaginemos un caso de estudio donde un cliente Node.js (que maneja la interfaz de usuario) necesita clasificar el texto de un usuario. El cliente Node.js envía una solicitud <strong>POST a la API Flask</strong>, incluyendo el texto en el cuerpo JSON. El servicio Flask recibe el JSON, lo pasa a su modelo (ej. un clasificador de sentimiento), y devuelve el resultado de la clasificación. El cliente Node.js toma esta respuesta y la muestra al usuario. Este es el patrón más común de <strong>integración directa RESTful</strong>.</p>
+
+                    <h3>6.2. Diseño de Endpoints Optimizados para Carga de IA</h3>
+                    <p>Los *endpoints* de IA deben diseñarse para aceptar datos preprocesados tanto como sea posible para reducir la carga en el servidor de inferencia. En lugar de enviar un archivo de imagen crudo (que requiere procesamiento en Flask), es mejor que el cliente envíe una <strong>matriz numérica codificada en Base64</strong> o un enlace de objeto (S3, GCS) al archivo. Esto minimiza el tiempo de CPU y de red en el *backend* de Python.</p>
+
+                    <h3>6.3. Manejo de Datos y Formatos en Comunicación Cross-platform</h3>
+                    <p>El formato <strong>JSON (JavaScript Object Notation)</strong> es el estándar *de facto* para la comunicación entre Node.js y Python. Es universal y fácil de serializar/deserializar en ambos entornos. Para datos binarios grandes (imágenes, modelos), a menudo se utiliza <strong>Base64</strong> dentro del JSON, aunque para la máxima eficiencia y evitar el *overhead* de JSON, los equipos de alto rendimiento pueden optar por formatos binarios como <strong>Protobuf (Protocol Buffers)</strong> o <strong>Apache Avro</strong>.</p>
+                </section>
+
+                <!-- SECCIÓN 7: CONSIDERACIONES DE PERFORMANCE -->
+                <section id="seccion7" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 7: CONSIDERACIONES DE PERFORMANCE</h2>
+
+                    <h3>7.1. Optimización de Latencia en Comunicaciones para IA</h3>
+                    <p>La latencia se optimiza minimizando el número de llamadas, reduciendo la carga útil (tamaño de los datos) y, críticamente, eligiendo la herramienta de comunicación correcta. Para aplicaciones de muy baja latencia, protocolos como <strong>gRPC</strong> pueden ser preferibles a REST, ya que utilizan HTTP/2 y formatos binarios (Protobuf), lo que reduce la sobrecarga de la transferencia de datos en comparación con JSON sobre HTTP/1.1.</p>
+
+                    <h3>7.2. Manejo de Carga y Escalabilidad en APIs de IA</h3>
+                    <p>El manejo de la carga se logra principalmente mediante la <strong>escalabilidad horizontal</strong>: ejecutar múltiples instancias del microservicio Flask detrás de un balanceador de carga. Si el modelo es muy grande, se puede emplear una estrategia de <strong>particionamiento de modelos</strong> o utilizar herramientas de servidor de inferencia especializadas (como TensorFlow Serving o TorchServe), que están optimizadas para el procesamiento paralelo en la GPU o CPU.</p>
+
+                    <h3>7.3. Estrategias de Caching para Modelos Costosos</h3>
+                    <p>El *caching* es fundamental. Si una solicitud de inferencia se repite con las mismas entradas, la respuesta no debe recalcularse.
+                    <ul class="list-disc list-inside ml-4 text-gray-700">
+                        <li><strong>Cache de Resultado:</strong> Almacenar el resultado de la predicción en una caché (ej. Redis) indexada por el *hash* de la entrada.</li>
+                        <li><strong>Cache de Modelo:</strong> Asegurarse de que el modelo se cargue en la memoria una sola vez al inicio del servicio Flask, no con cada solicitud.</li>
+                    </ul>
+                    Esto reduce el tiempo de respuesta a milisegundos para las solicitudes repetidas.</p>
+                </section>
+
+                <!-- SECCIÓN 8: BUENAS PRÁCTICAS Y CONCLUSIONES -->
+                <section id="seccion8" class="section-anchor">
+                    <h2 class="text-3xl font-bold text-accent mb-6">SECCIÓN 8: BUENAS PRÁCTICAS Y CONCLUSIONES</h2>
+
+                    <h3>8.1. Mejores Prácticas en Comunicación para Sistemas IA</h3>
+                    <p>Las mejores prácticas incluyen la <strong>implementación de *timeouts* y reintentos</strong> automáticos en el cliente Node.js al llamar al servidor Flask, el <strong>monitoreo</strong> riguroso de la latencia y la tasa de error de los *endpoints* de inferencia, y el uso de contenedores (Docker) para garantizar la <strong>portabilidad</strong> de los entornos Python de inferencia.</p>
+
+                    <h3>8.2. Lecciones Aprendidas en Integración Multi-tecnología</h3>
+                    <p>La lección clave es que la comunicación inter-lenguaje es casi siempre un cuello de botella. Los desarrolladores deben evitar la comunicación de propósito general y en su lugar diseñar <strong>APIs de inferencia especializadas</strong>. La serialización y deserialización (especialmente de estructuras complejas de datos) a menudo consume más tiempo que la propia inferencia del modelo. Minimizar el paso de datos es la prioridad número uno.</p>
+
+                    <h3>8.3. El Futuro de la Comunicación en Ecosistemas de IA</h3>
+                    <p>El futuro apunta hacia una mayor adopción de patrones asíncronos y arquitecturas *serverless*. Las colas de mensajes se convertirán en la columna vertebral de los *pipelines* de datos de IA, y los protocolos de comunicación binarios (como gRPC) se volverán más comunes en detrimento de RESTful JSON para la <strong>comunicación de alto rendimiento</strong> entre microservicios de IA. La automatización del despliegue y la orquestación (Kubernetes) también desempeñarán un papel más importante para gestionar la complejidad de los múltiples servicios de inferencia.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Lógica para Navegación Activa (Intersection Observer) ---
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#sidebar-nav .sidebar-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${entry.target.id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Lógica de Scroll Suave (Clic en Navegación) ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
